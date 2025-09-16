@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - نظام جدولة المحاماة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --success-color: #2ecc71;
+            --warning-color: #f39c12;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 95%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        #logoutBtn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        #logoutBtn:hover {
+            background-color: #c0392b;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--light-color);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        
+        .tab {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .tab.active {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .tab:hover {
+            background: #d6eaf8;
+        }
+        
+        .btn {
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn.btn-danger {
+            background-color: var(--accent-color);
+        }
+        
+        .btn.btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn.btn-success {
+            background-color: var(--success-color);
+        }
+        
+        .btn.btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn.btn-warning {
+            background-color: var(--warning-color);
+        }
+        
+        .btn.btn-warning:hover {
+            background-color: #e67e22;
+        }
+        
+        .content-section {
+            display: none;
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .stat-card i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+        
+        .stat-card h3 {
+            font-size: 2.5rem;
+            margin: 10px 0;
+            color: var(--primary-color);
+        }
+        
+        .stat-card p {
+            color: #7f8c8d;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: right;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .alert.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .alert.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert.info {
+            background-color: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            margin-top: 20px;
+        }
+        
+        .calendar-header {
+            grid-column: 1 / -1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .calendar-day {
+            background: white;
+            padding: 10px;
+            min-height: 100px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .calendar-day.other-month {
+            opacity: 0.4;
+        }
+        
+        .calendar-day.has-session {
+            border: 2px solid var(--secondary-color);
+        }
+        
+        .day-header {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 5px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .session-item {
+            background: #e3f2fd;
+            padding: 3px 6px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        
+        .session-item:hover {
+            background: #bbdefb;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 5px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: black;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .upcoming-sessions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .upcoming-session {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .upcoming-session:last-child {
+            border-bottom: none;
+        }
+        
+        .session-info {
+            flex: 1;
+        }
+        
+        .session-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .badge {
+            padding: 3px 8px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+        
+        .badge.success {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .badge.warning {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .badge.danger {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .search-filter {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .search-filter input,
+        .search-filter select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        
+        .notifications-panel {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .notification {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-right: 4px solid var(--secondary-color);
+        }
+        
+        .notification.unread {
+            background-color: #e3f2fd;
+            border-right-color: var(--secondary-color);
+        }
+        
+        .notification.read {
+            background-color: #f8f9fa;
+            border-right-color: #6c757d;
+        }
+        
+        .export-buttons {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .stats-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .calendar {
+                grid-template-columns: repeat(7, 1fr);
+            }
+            
+            .calendar-day {
+                min-height: 80px;
+                font-size: 0.9rem;
+            }
+            
+            .search-filter {
+                flex-direction: column;
+                align-items: stretch;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <i class="fas fa-balance-scale"></i>
+                <span>نظام جدولة المحاماة</span>
+            </div>
+            <div class="user-info">
+                <span id="userName">مرحباً, المستخدم</span>
+                <button id="logoutBtn">تسجيل الخروج</button>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="dashboard-header">
+            <h2>لوحة تحكم المحامي</h2>
+            <div>
+                <button class="btn" id="addCaseBtn">
+                    <i class="fas fa-plus"></i> إضافة قضية
+                </button>
+                <button class="btn btn-success" id="addSessionBtn">
+                    <i class="fas fa-calendar-plus"></i> إضافة جلسة
+                </button>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" data-target="dashboard">لوحة التحكم</div>
+            <div class="tab" data-target="cases">القضايا</div>
+            <div class="tab" data-target="sessions">الجلسات</div>
+            <div class="tab" data-target="calendar">التقويم</div>
+            <div class="tab" data-target="reports">التقارير</div>
+        </div>
+
+        <div id="messageArea"></div>
+
+        <!-- قسم لوحة التحكم -->
+        <div id="dashboard" class="content-section active">
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <i class="fas fa-gavel"></i>
+                    <h3 id="totalCases">0</h3>
+                    <p>إجمالي القضايا</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3 id="totalSessions">0</h3>
+                    <p>إجمالي الجلسات</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3 id="upcomingSessions">0</h3>
+                    <p>جلسات قادمة</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-check-circle"></i>
+                    <h3 id="completedCases">0</h3>
+                    <p>قضايا منتهية</p>
+                </div>
+            </div>
+
+            <div class="notifications-panel">
+                <h3><i class="fas fa-bell"></i> الإشعارات الحديثة</h3>
+                <div id="notificationsList">
+                    <p>جاري تحميل الإشعارات...</p>
+                </div>
+            </div>
+
+            <div class="upcoming-sessions">
+                <h3><i class="fas fa-calendar-day"></i> الجلسات القادمة</h3>
+                <div id="upcomingSessionsList">
+                    <!-- سيتم ملء هذا القسم عبر JavaScript -->
+                </div>
+            </div>
+
+            <h3>آخر القضايا</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم القضية</th>
+                        <th>اسم العميل</th>
+                        <th>اسم المحكمة</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="recentCasesTable">
+                    <!-- سيتم ملء هذا القسم عبر JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- قسم القضايا -->
+        <div id="cases" class="content-section">
+            <div class="search-filter">
+                <input type="text" id="caseSearch" placeholder="ابحث في القضايا...">
+                <select id="caseStatusFilter">
+                    <option value="">جميع الحالات</option>
+                    <option value="pending">قيد الانتظار</option>
+                    <option value="in_progress">قيد العمل</option>
+                    <option value="completed">مكتمل</option>
+                    <option value="cancelled">ملغى</option>
+                </select>
+                <button class="btn" id="exportCasesBtn">
+                    <i class="fas fa-download"></i> تصدير البيانات
+                </button>
+            </div>
+
+            <h2>إدارة القضايا</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>رقم القضية</th>
+                        <th>اسم العميل</th>
+                        <th>اسم المحكمة</th>
+                        <th>تاريخ الإنشاء</th>
+                        <th>الحالة</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="casesTableBody">
+                    <!-- سيتم ملء هذا القسم عبر JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- قسم الجلسات -->
+        <div id="sessions" class="content-section">
+            <div class="search-filter">
+                <input type="text" id="sessionSearch" placeholder="ابحث في الجلسات...">
+                <input type="date" id="sessionDateFilter">
+                <button class="btn" id="exportSessionsBtn">
+                    <i class="fas fa-download"></i> تصدير البيانات
+                </button>
+            </div>
+
+            <h2>إدارة الجلسات</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>القضية</th>
+                        <th>تاريخ الجلسة</th>
+                        <th>الملاحظات</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="sessionsTableBody">
+                    <!-- سيتم ملء هذا القسم عبر JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- قسم التقويم -->
+        <div id="calendar" class="content-section">
+            <h2>تقويم الجلسات</h2>
+            <div class="calendar-header">
+                <button class="btn" id="prevMonth"><i class="fas fa-chevron-right"></i></button>
+                <h3 id="currentMonth">شهر 2023</h3>
+                <button class="btn" id="nextMonth"><i class="fas fa-chevron-left"></i></button>
+            </div>
+            <div class="calendar" id="calendarContainer">
+                <!-- سيتم ملء هذا القسم عبر JavaScript -->
+            </div>
+        </div>
+
+        <!-- قسم التقارير -->
+        <div id="reports" class="content-section">
+            <h2>التقارير والإحصائيات</h2>
+            
+            <div class="export-buttons">
+                <button class="btn btn-success" id="exportCasesReport">
+                    <i class="fas fa-file-export"></i> تصدير تقرير القضايا
+                </button>
+                <button class="btn btn-success" id="exportSessionsReport">
+                    <i class="fas fa-file-export"></i> تصدير تقرير الجلسات
+                </button>
+                <button class="btn btn-warning" id="generateStatsReport">
+                    <i class="fas fa-chart-bar"></i> إنشاء تقرير إحصائي
+                </button>
+            </div>
+
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <h3 id="casesByStatus">0</h3>
+                    <p>توزيع القضايا حسب الحالة</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3 id="sessionsPerMonth">0</h3>
+                    <p>متوسط الجلسات شهرياً</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3 id="topClients">0</h3>
+                    <p>أهم العملاء</p>
+                </div>
+            </div>
+
+            <div class="upcoming-sessions">
+                <h3><i class="fas fa-exclamation-triangle"></i> الجلسات التي تحتاج انتباه</h3>
+                <div id="attentionSessionsList">
+                    <!-- سيتم ملء هذا القسم عبر JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة قضية -->
+    <div id="caseModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalCaseTitle">إضافة قضية جديدة</h2>
+            <form id="caseForm">
+                <input type="hidden" id="caseId">
+                <div class="form-group">
+                    <label for="caseNumber">رقم القضية:</label>
+                    <input type="text" id="caseNumber" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientName">اسم العميل:</label>
+                    <input type="text" id="clientName" required>
+                </div>
+                <div class="form-group">
+                    <label for="courtName">اسم المحكمة:</label>
+                    <input type="text" id="courtName" required>
+                </div>
+                <div class="form-group">
+                    <label for="caseStatus">الحالة:</label>
+                    <select id="caseStatus">
+                        <option value="pending">قيد الانتظار</option>
+                        <option value="in_progress">قيد العمل</option>
+                        <option value="completed">مكتمل</option>
+                        <option value="cancelled">ملغى</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نموذج إضافة جلسة -->
+    <div id="sessionModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalSessionTitle">إضافة جلسة جديدة</h2>
+            <form id="sessionForm">
+                <input type="hidden" id="sessionId">
+                <div class="form-group">
+                    <label for="sessionCase">القضية:</label>
+                    <select id="sessionCase" required>
+                        <option value="">اختر القضية</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sessionDate">تاريخ الجلسة:</label>
+                    <input type="datetime-local" id="sessionDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="sessionNotes">ملاحظات:</label>
+                    <textarea id="sessionNotes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const userNameElement = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const messageArea = document.getElementById('messageArea');
+        const addCaseBtn = document.getElementById('addCaseBtn');
+        const addSessionBtn = document.getElementById('addSessionBtn');
+        const caseModal = document.getElementById('caseModal');
+        const sessionModal = document.getElementById('sessionModal');
+        const tabs = document.querySelectorAll('.tab');
+        const contentSections = document.querySelectorAll('.content-section');
+        
+        // الإحصائيات
+        const totalCasesElement = document.getElementById('totalCases');
+        const totalSessionsElement = document.getElementById('totalSessions');
+        const upcomingSessionsElement = document.getElementById('upcomingSessions');
+        const completedCasesElement = document.getElementById('completedCases');
+        
+        // البيانات
+        let cases = [];
+        let sessions = [];
+        let notifications = [];
+        let currentMonth = new Date();
+        
+        // التحقق من حالة الجلسة
+        async function checkSession() {
+            try {
+                const res = await fetch("/checkSession", { 
+                    credentials: "include" 
+                });
+                
+                if (!res.ok) {
+                    throw new Error('فشل في التحقق من الجلسة');
+                }
+                
+                const data = await res.json();
+                
+                if (!data.loggedIn) {
+                    window.location.href = "login.html";
+                } else {
+                    if (data.user) {
+                        userNameElement.textContent = `مرحباً، ${data.user}`;
+                    }
+                    loadData();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('حدث خطأ في النظام، يرجى المحاولة مرة أخرى', 'error');
+            }
+        }
+        
+        // تحميل البيانات
+        async function loadData() {
+        try {
+        await loadCases();
+        await loadSessions();
+        await loadNotifications();
+        updateStats();
+        renderRecentCases();
+        renderUpcomingSessions();
+        renderCalendar();
+    
+        console.log('تم تحميل جميع البيانات بنجاح');
+        } catch (error) {
+        console.error('Error loading data:', error);
+        }
+    }
+        
+        // تحميل القضايا
+async function loadCases() {
+    try {
+        console.log('جاري تحميل القضايا...');
+        const res = await fetch("/cases", { 
+            credentials: "include" 
+        });
+        
+        if (!res.ok) {
+            throw new Error('فشل في تحميل القضايا: ' + res.status);
+        }
+        
+        cases = await res.json();
+        console.log('تم تحميل القضايا:', cases);
+        
+        // عرض القضايا في الجدول
+        const casesTableBody = document.getElementById('casesTableBody');
+        if (casesTableBody) {
+            casesTableBody.innerHTML = "";
+            
+            if (cases.length === 0) {
+                casesTableBody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center;">
+                            لا توجد قضايا لعرضها
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            cases.forEach(c => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${c.case_number || 'غير محدد'}</td>
+                    <td>${c.client_name || 'غير محدد'}</td>
+                    <td>${c.court_name || 'غير محدد'}</td>
+                    <td>${c.created_at ? new Date(c.created_at).toLocaleDateString('ar-SA') : 'غير محدد'}</td>
+                    <td>${getStatusBadge(c.status)}</td>
+                    <td>
+                        <button class="btn" onclick="editCase(${c.id})">تعديل</button>
+                        <button class="btn btn-danger" onclick="deleteCase(${c.id})">حذف</button>
+                    </td>
+                `;
+                casesTableBody.appendChild(row);
+            });
+        } else {
+            console.error('عنصر casesTableBody غير موجود في الصفحة');
+        }
+    } catch (error) {
+        console.error('Error:', error);
+        showMessage('فشل في تحميل القضايا: ' + error.message, 'error');
+    }
+}
+        
+
+        // تحميل الجلسات
+          async function loadSessions() {
+        try {
+        // جرب المسارين للتوافق
+        let sessionsResponse = await fetch("/sessions/all", { 
+            credentials: "include" 
+            });
+        
+        // إذا لم يعمل المسار الأول، جرب المسار البديل
+            if (!sessionsResponse.ok) {
+            sessionsResponse = await fetch("/sessions", { 
+                credentials: "include" 
+            });
+        }
+        
+            if (sessionsResponse.ok) {
+            sessions = await sessionsResponse.json();
+            console.log('تم تحميل الجلسات:', sessions);
+          } else {
+            console.log('فشل في جلب الجلسات، استخدام بيانات فارغة');
+            sessions = [];
+        }
+        
+        renderSessions();
+        renderUpcomingSessions();
+        renderCalendar();
+        } catch (error) {
+        console.error('Error loading sessions:', error);
+        sessions = [];
+        renderSessions();
+        renderUpcomingSessions();
+        renderCalendar();
+        }
+    }
+        
+        // تحميل الإشعارات
+        async function loadNotifications() {
+        try {
+        // جرب المسارين للتوافق
+        let notificationsResponse = await fetch("/notifications/all", { 
+            credentials: "include" 
+        });
+        
+        // إذا لم يعمل المسار الأول، جرب المسار البديل
+        if (!notificationsResponse.ok) {
+            notificationsResponse = await fetch("/notifications", { 
+                credentials: "include" 
+            });
+        }
+        
+        if (notificationsResponse.ok) {
+            notifications = await notificationsResponse.json();
+            renderNotifications(notifications);
+        } else {
+            console.log('فشل في جلب الإشعارات');
+        }
+        } catch (error) {
+        console.error('Error loading notifications:', error);
+        }
+    }
+        
+        // تحديث الإحصائيات
+        function updateStats() {
+            totalCasesElement.textContent = cases.length;
+            totalSessionsElement.textContent = sessions.length;
+            
+            const upcomingCount = sessions.filter(s => {
+                const sessionDate = new Date(s.session_date);
+                return sessionDate > new Date();
+            }).length;
+            
+            upcomingSessionsElement.textContent = upcomingCount;
+            
+            const completedCount = cases.filter(c => c.status === 'completed').length;
+            completedCasesElement.textContent = completedCount;
+        }
+        
+        // عرض القضايا
+        function renderCases() {
+            const tbody = document.getElementById('casesTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = "";
+            
+            if (cases.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" style="text-align: center;">
+                            لا توجد قضايا لعرضها
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            cases.forEach(c => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${c.case_number || 'غير محدد'}</td>
+                    <td>${c.client_name || 'غير محدد'}</td>
+                    <td>${c.court_name || 'غير محدد'}</td>
+                    <td>${c.created_at ? new Date(c.created_at).toLocaleDateString('ar-SA') : 'غير محدد'}</td>
+                    <td>${getStatusBadge(c.status)}</td>
+                    <td>
+                        <button class="btn" onclick="editCase(${c.id})">تعديل</button>
+                        <button class="btn btn-danger" onclick="deleteCase(${c.id})">حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // عرض الجلسات
+        function renderSessions() {
+            const tbody = document.getElementById('sessionsTableBody');
+            if (!tbody) return;
+            
+            tbody.innerHTML = "";
+            
+            if (sessions.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4" style="text-align: center;">
+                            لا توجد جلسات لعرضها
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            sessions.forEach(s => {
+                const caseObj = cases.find(c => c.id === s.case_id);
+                const caseText = caseObj ? `قضية ${caseObj.case_number} - ${caseObj.client_name}` : 'غير معروف';
+                
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${caseText}</td>
+                    <td>${new Date(s.session_date).toLocaleString('ar-SA')}</td>
+                    <td>${s.notes || 'لا توجد ملاحظات'}</td>
+                    <td>
+                        <button class="btn" onclick="editSession(${s.id})">تعديل</button>
+                        <button class="btn btn-danger" onclick="deleteSession(${s.id})">حذف</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // عرض الإشعارات
+        function renderNotifications() {
+            const container = document.getElementById('notificationsList');
+            if (!container) return;
+            
+            container.innerHTML = "";
+            
+            if (notifications.length === 0) {
+                container.innerHTML = '<p>لا توجد إشعارات</p>';
+                return;
+            }
+            
+            notifications.slice(0, 5).forEach(notification => {
+                const notificationElement = document.createElement('div');
+                notificationElement.className = `notification ${notification.is_read ? 'read' : 'unread'}`;
+                notificationElement.innerHTML = `
+                    <strong>${notification.title}</strong>
+                    <p>${notification.message}</p>
+                    <small>${new Date(notification.created_at).toLocaleString('ar-SA')}</small>
+                `;
+                container.appendChild(notificationElement);
+            });
+        }
+        
+        // عرض القضايا الحديثة
+        function renderRecentCases() {
+            const tbody = document.getElementById('recentCasesTable');
+            if (!tbody) return;
+            
+            tbody.innerHTML = "";
+            
+            const recentCases = cases.slice(0, 5);
+            
+            if (recentCases.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5" style="text-align: center;">
+                            لا توجد قضايا لعرضها
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            recentCases.forEach(c => {
+                const row = document.createElement("tr");
+                row.innerHTML = `
+                    <td>${c.case_number || 'غير محدد'}</td>
+                    <td>${c.client_name || 'غير محدد'}</td>
+                    <td>${c.court_name || 'غير محدد'}</td>
+                    <td>${getStatusBadge(c.status)}</td>
+                    <td>
+                        <button class="btn" onclick="editCase(${c.id})">تعديل</button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+        
+        // عرض الجلسات القادمة
+        function renderUpcomingSessions() {
+            const container = document.getElementById('upcomingSessionsList');
+            if (!container) return;
+            
+            container.innerHTML = "";
+            
+            const upcomingSessions = sessions
+                .filter(s => new Date(s.session_date) > new Date())
+                .sort((a, b) => new Date(a.session_date) - new Date(b.session_date))
+                .slice(0, 5);
+            
+            if (upcomingSessions.length === 0) {
+                container.innerHTML = `<p>لا توجد جلسات قادمة</p>`;
+                return;
+            }
+            
+            upcomingSessions.forEach(s => {
+                const caseObj = cases.find(c => c.id === s.case_id);
+                const caseText = caseObj ? `قضية ${caseObj.case_number} - ${caseObj.client_name}` : 'غير معروف';
+                const daysLeft = Math.ceil((new Date(s.session_date) - new Date()) / (1000 * 60 * 60 * 24));
+                
+                let badgeClass = 'success';
+                if (daysLeft <= 1) badgeClass = 'danger';
+                else if (daysLeft <= 3) badgeClass = 'warning';
+                
+                const sessionDiv = document.createElement("div");
+                sessionDiv.className = "upcoming-session";
+                sessionDiv.innerHTML = `
+                    <div class="session-info">
+                        <strong>${caseText}</strong>
+                        <p>${new Date(s.session_date).toLocaleString('ar-SA')}</p>
+                        <p>${s.notes || 'لا توجد ملاحظات'}</p>
+                    </div>
+                    <div class="session-actions">
+                        <span class="badge ${badgeClass}">${daysLeft} أيام</span>
+                        <button class="btn" onclick="editSession(${s.id})">تعديل</button>
+                    </div>
+                `;
+                container.appendChild(sessionDiv);
+            });
+        }
+        
+        // تعبئة dropdown القضايا
+        function populateCaseDropdown() {
+            const dropdown = document.getElementById('sessionCase');
+            if (!dropdown) return;
+            
+            dropdown.innerHTML = '<option value="">اختر القضية</option>';
+            
+            cases.forEach(c => {
+                const option = document.createElement('option');
+                option.value = c.id;
+                option.textContent = `${c.case_number} - ${c.client_name}`;
+                dropdown.appendChild(option);
+            });
+        }
+        
+        // عرض التقويم
+        function renderCalendar() {
+            const calendarContainer = document.getElementById('calendarContainer');
+            if (!calendarContainer) return;
+            
+            // عناوين الأيام
+            const days = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+            
+            // عناوين الأشهر
+            const months = [
+                'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+                'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+            ];
+            
+            // تحديث عنوان الشهر
+            document.getElementById('currentMonth').textContent = 
+                `${months[currentMonth.getMonth()]} ${currentMonth.getFullYear()}`;
+            
+            // إنشاء التقويم
+            calendarContainer.innerHTML = '';
+            
+            // إضافة عناوين الأيام
+            days.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.className = 'day-header';
+                dayHeader.textContent = day;
+                calendarContainer.appendChild(dayHeader);
+            });
+            
+            // الحصول على أول يوم من الشهر
+            const firstDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+            
+            // الحصول على آخر يوم من الشهر
+            const lastDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
+            
+            // عدد الأيام في الشهر
+            const daysInMonth = lastDay.getDate();
+            
+            // اليوم الذي يبدأ فيه الشهر (0-6 حيث 0 هو الأحد)
+            let startingDay = firstDay.getDay();
+            
+            // لأننا نبدأ بالأحد كيوم 0، ونريد اليوم الأول أن يكون الأحد
+            // في التقويم الهجري، الأحد هو أول الأيام
+            startingDay = startingDay === 0 ? 6 : startingDay - 1;
+            
+            // إضافة أيام الشهر السابق
+            const prevMonthLastDay = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 0).getDate();
+            for (let i = 0; i < startingDay; i++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day other-month';
+                dayElement.innerHTML = `<div class="day-header">${prevMonthLastDay - i}</div>`;
+                calendarContainer.appendChild(dayElement);
+            }
+            
+            // إضافة أيام الشهر الحالي
+            for (let i = 1; i <= daysInMonth; i++) {
+                const dayDate = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), i);
+                const hasSession = sessions.some(s => {
+                    const sessionDate = new Date(s.session_date);
+                    return sessionDate.toDateString() === dayDate.toDateString();
+                });
+                
+                const dayElement = document.createElement('div');
+                dayElement.className = `calendar-day ${hasSession ? 'has-session' : ''}`;
+                
+                let sessionsHTML = '';
+                if (hasSession) {
+                    const daySessions = sessions.filter(s => {
+                        const sessionDate = new Date(s.session_date);
+                        return sessionDate.toDateString() === dayDate.toDateString();
+                    });
+                    
+                    sessionsHTML = daySessions.map(s => {
+                        const caseObj = cases.find(c => c.id === s.case_id);
+                        return `<div class="session-item" title="${s.notes || 'لا توجد ملاحظات'}">${caseObj ? caseObj.case_number : 'غير معروف'}</div>`;
+                    }).join('');
+                }
+                
+                dayElement.innerHTML = `<div class="day-header">${i}</div>${sessionsHTML}`;
+                calendarContainer.appendChild(dayElement);
+            }
+            
+            // إضافة أيام الشهر التالي لملء التقويم
+            const totalCells = 42; // 6 أسطر × 7 أيام
+            const remainingCells = totalCells - (startingDay + daysInMonth);
+            for (let i = 1; i <= remainingCells; i++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'calendar-day other-month';
+                dayElement.innerHTML = `<div class="day-header">${i}</div>`;
+                calendarContainer.appendChild(dayElement);
+            }
+        }
+        
+        // إنشاء شارة الحالة
+        function getStatusBadge(status) {
+            const statuses = {
+                'pending': { text: 'قيد الانتظار', color: '#f39c12' },
+                'in_progress': { text: 'قيد العمل', color: '#3498db' },
+                'completed': { text: 'مكتمل', color: '#2ecc71' },
+                'cancelled': { text: 'ملغى', color: '#e74c3c' }
+            };
+            
+            const statusInfo = statuses[status] || { text: 'غير محدد', color: '#95a5a6' };
+            return `<span style="background-color: ${statusInfo.color}; color: white; padding: 5px 10px; border-radius: 20px;">${statusInfo.text}</span>`;
+        }
+        
+        // عرض رسائل للمستخدم
+        function showMessage(message, type = 'info') {
+            const alertClass = type === 'error' ? 'alert error' : type === 'success' ? 'alert success' : 'alert info';
+            messageArea.innerHTML = `
+                <div class="${alertClass}">
+                    ${message}
+                </div>
+            `;
+            
+            setTimeout(() => {
+                messageArea.innerHTML = '';
+            }, 5000);
+        }
+        
+        // تغيير الشهر في التقويم
+        function changeMonth(direction) {
+            currentMonth.setMonth(currentMonth.getMonth() + direction);
+            renderCalendar();
+        }
+        
+        // تصدير البيانات
+        function exportData(type) {
+            let data, filename, content;
+            
+            if (type === 'cases') {
+                data = cases;
+                filename = 'القضايا.csv';
+                content = convertToCSV(data);
+            } else if (type === 'sessions') {
+                data = sessions;
+                filename = 'الجلسات.csv';
+                content = convertToCSV(data);
+            }
+            
+            const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+            
+            showMessage(`تم تصدير ${filename} بنجاح`, 'success');
+        }
+        
+        // تحويل البيانات إلى CSV
+        function convertToCSV(data) {
+            if (data.length === 0) return '';
+            
+            const headers = Object.keys(data[0]);
+            const csvRows = [];
+            
+            //添加标题行
+            csvRows.push(headers.join(','));
+            
+            //添加数据行
+            for (const row of data) {
+                const values = headers.map(header => {
+                    const value = row[header] || '';
+                    return `"${value.toString().replace(/"/g, '""')}"`;
+                });
+                csvRows.push(values.join(','));
+            }
+            
+            return csvRows.join('\n');
+        }
+        
+        // إضافة مستمعي الأحداث
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSession();
+            
+            // تبويبات التنقل
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    const target = tab.getAttribute('data-target');
+                    
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contentSections.forEach(s => s.classList.remove('active'));
+                    
+                    tab.classList.add('active');
+                    document.getElementById(target).classList.add('active');
+                });
+            });
+            
+            // أزرار التنقل في التقويم
+            document.getElementById('prevMonth')?.addEventListener('click', () => changeMonth(-1));
+            document.getElementById('nextMonth')?.addEventListener('click', () => changeMonth(1));
+            
+            // إضافة قضية
+            addCaseBtn?.addEventListener('click', () => {
+                document.getElementById('caseId').value = '';
+                document.getElementById('caseNumber').value = '';
+                document.getElementById('clientName').value = '';
+                document.getElementById('courtName').value = '';
+                document.getElementById('caseStatus').value = 'pending';
+                document.getElementById('modalCaseTitle').textContent = 'إضافة قضية جديدة';
+                caseModal.style.display = 'block';
+            });
+            
+            // إضافة جلسة
+            addSessionBtn?.addEventListener('click', () => {
+                document.getElementById('sessionId').value = '';
+                document.getElementById('sessionCase').value = '';
+                document.getElementById('sessionDate').value = '';
+                document.getElementById('sessionNotes').value = '';
+                document.getElementById('modalSessionTitle').textContent = 'إضافة جلسة جديدة';
+                sessionModal.style.display = 'block';
+            });
+            
+            // إغلاق النماذج
+            document.querySelectorAll('.close').forEach(closeBtn => {
+                closeBtn.addEventListener('click', () => {
+                    caseModal.style.display = 'none';
+                    sessionModal.style.display = 'none';
+                });
+            });
+            
+            // إغلاق النماذج عند النقر خارجها
+            window.addEventListener('click', (e) => {
+                if (e.target === caseModal) caseModal.style.display = 'none';
+                if (e.target === sessionModal) sessionModal.style.display = 'none';
+            });
+            
+            // تصدير البيانات
+            document.getElementById('exportCasesBtn')?.addEventListener('click', () => exportData('cases'));
+            document.getElementById('exportSessionsBtn')?.addEventListener('click', () => exportData('sessions'));
+        });
+        
+        // تسجيل الخروج
+        async function logout() {
+            try {
+                const res = await fetch("/logout", { 
+                    method: "POST",
+                    credentials: "include" 
+                });
+                
+                if (res.ok) {
+                    window.location.href = "login.html";
+                } else {
+                    throw new Error('فشل في تسجيل الخروج');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showMessage('فشل في تسجيل الخروج', 'error');
+            }
+        }
+        
+        // إضافة مستمع حدث تسجيل الخروج
+        if (logoutBtn) {
+            logoutBtn.addEventListener('click', logout);
+        }
+        
+        // هذه الدوال تحتاج إلى تنفيذها في السيرفر
+        function editCase(id) {
+            showMessage('هذه الميزة قيد التطوير', 'info');
+        }
+        
+        function deleteCase(id) {
+            if (confirm('هل أنت متأكد من رغبتك في حذف هذه القضية؟')) {
+                showMessage('هذه الميزة قيد التطوير', 'info');
+            }
+        }
+        
+        function editSession(id) {
+            showMessage('هذه الميزة قيد التطوير', 'info');
+        }
+        
+        function deleteSession(id) {
+            if (confirm('هل أنت متأكد من رغبتك في حذف هذه الجلسة؟')) {
+                showMessage('هذه الميزة قيد التطوير', 'info');
+            }
+        }
+    </script>
+</body>
+</html>
